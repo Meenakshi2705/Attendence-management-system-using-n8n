@@ -1,0 +1,439 @@
+{
+  "name": "attendence management system",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -576,
+        -80
+      ],
+      "id": "58188638-21a8-4151-9736-f33339c38c4f",
+      "name": "Telegram Trigger",
+      "webhookId": "aab6630c-96e3-43b5-b566-e3abce18f93b",
+      "credentials": {
+        "telegramApi": {
+          "id": "QrYUCl4IpSLD7cKW",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "de976eaa-0f49-4883-a204-8bfd98f38c5f",
+              "leftValue": "={{ $json.intent }}",
+              "rightValue": "report",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        -80
+      ],
+      "id": "054fd5e2-cb3f-477f-87e6-feb598be059b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1QhR0qpcYRwQW-qu2ivljz0wgvhdtnf8NRtX1Ud6UUfM",
+          "mode": "list",
+          "cachedResultName": "attendence management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QhR0qpcYRwQW-qu2ivljz0wgvhdtnf8NRtX1Ud6UUfM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QhR0qpcYRwQW-qu2ivljz0wgvhdtnf8NRtX1Ud6UUfM/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        -176
+      ],
+      "id": "f3aff344-7f9a-41ce-ba12-a18c486898fc",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vInYJvSM2ka7AbnH",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1QhR0qpcYRwQW-qu2ivljz0wgvhdtnf8NRtX1Ud6UUfM",
+          "mode": "list",
+          "cachedResultName": "attendence management",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QhR0qpcYRwQW-qu2ivljz0wgvhdtnf8NRtX1Ud6UUfM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QhR0qpcYRwQW-qu2ivljz0wgvhdtnf8NRtX1Ud6UUfM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Time In"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time In",
+              "displayName": "Time In",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Time Out",
+              "displayName": "Time Out",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total Hours",
+              "displayName": "Total Hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Meeting Attendance",
+              "displayName": "Meeting Attendance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Work Summary / Notes",
+              "displayName": "Work Summary / Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        16
+      ],
+      "id": "c0d6459c-f3bb-4f04-90d5-4725604afef4",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "vInYJvSM2ka7AbnH",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Run Once for All Items\n\nconst rows = $input.all().map(i => i.json);\n\nlet totalHours = 0;\nlet totalDays = 0;\n\nfor (const r of rows) {\n  const hours = Number(r[\"Total Hours\"]);\n  const status = String(r[\"Status\"] || \"\").toLowerCase();\n\n  if (!isNaN(hours) && hours > 0 && status === \"present\") {\n    totalHours += hours;\n    totalDays += 1;\n  }\n}\n\nconst hoursWhole = Math.floor(totalHours);\nconst minutesRemain = Math.round((totalHours - hoursWhole) * 60);\n\nconst reply = totalDays > 0\n  ? `📊 Attendance Summary\\n\\nTotal Working Time: ${hoursWhole}h ${minutesRemain}m\\nDays Present: ${totalDays}`\n  : `No attendance data found.`\n\nreturn [{\n  json: {\n    totalHours: totalHours.toFixed(2),\n    totalDays,\n    reply\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        -176
+      ],
+      "id": "a34830c6-3261-4a37-9908-1bea3373d730",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "5753578097",
+        "text": "{{$json.reply}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        -176
+      ],
+      "id": "a76b38bd-bf6d-442c-8b67-06050ebf0073",
+      "name": "Send a text message",
+      "webhookId": "63191cc0-1923-4444-b021-f56c089e0137",
+      "credentials": {
+        "telegramApi": {
+          "id": "QrYUCl4IpSLD7cKW",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "=={{ $json.message.text }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"intent\": {\n      \"type\": \"string\",\n      \"enum\": [\"check_in\", \"check_out\", \"report\"]\n    },\n    \"report_type\": {\n      \"type\": [\"string\", \"null\"],\n      \"enum\": [\"today\", \"month\", \"till_now\", null]\n    },\n    \"raw_text\": {\n      \"type\": \"string\"\n    },\n    \"date\": {\n      \"type\": \"string\",\n      \"description\": \"Date in YYYY-MM-DD format\"\n    },\n    \"time\": {\n      \"type\": \"string\",\n      \"description\": \"Time in HH:mm:ss format\"\n    },\n    \"confidence\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    }\n  },\n  \"required\": [\"intent\", \"raw_text\", \"date\", \"time\", \"confidence\"]\n}\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        -368,
+        -80
+      ],
+      "id": "a36889df-081d-4166-b877-add5aa434dd1",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        64
+      ],
+      "id": "316480d7-8afa-42ef-9a9e-5d224ca985e9",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "6GTZZqLUzQzkamAF",
+          "name": "Google Gemini(PaLM) Api account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Run Once for All Items\n\nconst rows = $input.all().map(i => i.json);\n\nlet totalHours = 0;\nlet totalDays = 0;\n\nfor (const r of rows) {\n  const hours = Number(r[\"Total Hours\"]);\n  const status = String(r[\"Status\"] || \"\").toLowerCase();\n\n  if (!isNaN(hours) && hours > 0 && status === \"present\") {\n    totalHours += hours;\n    totalDays += 1;\n  }\n}\n\nconst hoursWhole = Math.floor(totalHours);\nconst minutesRemain = Math.round((totalHours - hoursWhole) * 60);\n\nconst reply = totalDays > 0\n  ? `📊 Attendance Summary\\n\\nTotal Working Time: ${hoursWhole}h ${minutesRemain}m\\nDays Present: ${totalDays}`\n  : `No attendance data found.`\n\nreturn [{\n  json: {\n    totalHours: totalHours.toFixed(2),\n    totalDays,\n    reply\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        16
+      ],
+      "id": "ef5051b1-a24a-4445-a89e-9900ca4d23f8",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "chatId": "5753578097",
+        "text": "={{ $json.reply }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        608,
+        16
+      ],
+      "id": "9ee6d189-0cb4-4420-a1a0-cfd6cb0f4f3a",
+      "name": "Send a text message1",
+      "webhookId": "278b675a-78bb-4ec4-b5b9-944e101c6d22",
+      "credentials": {
+        "telegramApi": {
+          "id": "QrYUCl4IpSLD7cKW",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "02df7b0f-a707-4b78-b4af-35969a68316d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "89ba77357b7d638ca916ec00d0cf8c3e29ca9e2bc568614c33bf71297392c5c9"
+  },
+  "id": "as0GY81hJlsgKccZ",
+  "tags": []
+}
